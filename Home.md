@@ -7,7 +7,7 @@ After this guide, you will never be required to see the documentation of this li
 - [Direct actions](#Direct-actions)
 - [Feed actions](#feed-actions)
 
-It would be best if you see [JavaDocs]() first before diving into the guide. Anyway, let's get started
+It would be best if you see [JavaDocs](https://errorxcode.github.io/docs/easyinsta/index.html) first before diving into the guide. Anyway, let's get started
 
 
 ## Login
