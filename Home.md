@@ -45,7 +45,7 @@ actions.unfollow("x__coder__x")
 ## Direct actions
 All the basic action methods are present in the `Instagram.Direct` class. Let's discover some of them.
 
-#### To get last 10 messages of the chat
+#### To get last 50 messages of the chat
 ```java
 direct.getChatMessages("x__coder__x", 50, System.out::println)
         .setOnSuccessCallback(result -> {
@@ -55,7 +55,7 @@ direct.getChatMessages("x__coder__x", 50, System.out::println)
             // Failed, check the error
         });
 ```
-You can also pass `OnProgressListener` instead of `null` to track progress.
+The 3rd argument is an interface for tracking progress.
 
 #### To get messages from a particular message.
 This will get all the messages from the message "Hello":
