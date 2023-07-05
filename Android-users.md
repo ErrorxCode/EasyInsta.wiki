@@ -41,20 +41,35 @@ public void login() {
                 try {
                     var link = new URL(url);
                     var query = link.getQuery();
-                    if (query.contains("username") && query.contains("password")){
+                    System.out.println(query);
+                    Toast.makeText(MainActivity.this, link.toString(), Toast.LENGTH_SHORT).show();
+                    if (query.contains("username") && query.contains("password")) {
+                        System.out.println(url);
                         var username = query.split("&")[0].split("=")[1];
                         var password = query.split("&")[1].split("=")[1];
                         try {
                             // here we login into instagram, dismiss the dialog
                             dialog.dismiss();
-                            Instagram.login(username, password);
+                            var loading = new ProgressDialog(view.getContext());
+                            loading.setTitle("Logging in");
+                            loading.setMessage("Please wait...");
+                            loading.show();
+                            Instagram.loginOrCache(getExternalCacheDir(), username, password);
+                            loading.dismiss();
                             return true;
                         } catch (IGLoginException e) {
-                            e.printStackTrace();
+                            new AlertDialog.Builder(view.getContext())
+                                    .setTitle("Login failed")
+                                    .setMessage(e.getMessage())
+                                    .setPositiveButton("Try again", (dialog1, which) -> login())
+                                    .setNegativeButton("Cancel", (dialog12, which) -> finish())
+                                    .setCancelable(false)
+                                    .show();
                         }
-                    } else 
+                    } else
                         return false; // if user clicked on another link/button
                 } catch (MalformedURLException e) {
+                    e.printStackTrace();
                     return false;
                     // never happens
                 }
@@ -64,5 +79,6 @@ public void login() {
 
         dialog.setContentView(webview);
         dialog.show();
+        dialog.getWindow().setLayout(500, 700);
     }
 ```
